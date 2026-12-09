@@ -32,8 +32,8 @@ body{font-family:"Switzer",sans-serif;color:var(--ink);-webkit-font-smoothing:an
 .stf__parent{touch-action:none !important}
 .page{background:var(--paper);overflow:hidden}
 .pc{position:absolute;inset:0;overflow:hidden}
-.pc>.pg{position:absolute;left:0;top:0;width:800px;height:900px;transform:scale(var(--k));transform-origin:0 0}
-.pc>.sp{position:absolute;top:0;width:1600px;height:900px;transform:scale(var(--k));transform-origin:0 0}
+.pc>.pg{position:absolute;left:0;top:calc(var(--pgtop,0) * 1px * var(--k));width:800px;height:900px;transform:scale(var(--k));transform-origin:0 0}
+.pc>.sp{position:absolute;top:calc(var(--pgtop,0) * 1px * var(--k));width:1600px;height:900px;transform:scale(var(--k));transform-origin:0 0}
 .page.R .pc>.sp{left:calc(-800px * var(--k))}
 /* gutter: the fold of the book, darker towards the spine */
 .gut{position:absolute;top:0;bottom:0;width:16%;pointer-events:none;z-index:30}
@@ -153,3 +153,5 @@ ul.plain li .k{position:absolute;left:0;top:11px;font-family:"Zodiak",serif;colo
 #ui.hid{opacity:0}
 #ui.hid #bar{pointer-events:none}
 #bar{background:rgba(7,13,28,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* full screen: the taller paper of a dark page (cover, closing spread) is the same navy field */
+.page:has(.pg.dark),.page:has(.sp.dark){background:var(--field) url(../img/grain.webp) repeat;background-size:200px 200px}

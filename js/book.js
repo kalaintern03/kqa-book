@@ -13,10 +13,15 @@
   /* ---------------------------------------------------------------- size the book to the screen */
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
-    var gap = Math.max(6, vh * 0.01);   /* full page: the bar floats over the table and hides itself */
-    var W = Math.min(vw * 0.99, (vh - gap * 2) * 16 / 9);
+    /* full screen: the book fills the whole screen. On a screen taller than 16:9 (iPad 4:3) the pages get
+       taller paper and the 800 x 900 page design sits centred on it, so nothing is cut or stretched. */
+    var W = vw, gap = 0;
+    if (vw / vh > 16 / 9) W = vh * 16 / 9;
     W = Math.floor(W / 2) * 2;
-    var H = Math.round(W * 9 / 16);
+    var H = Math.min(vh, Math.round(W * 9 / 16 * 1.6));
+    if (H < Math.round(W * 9 / 16)) H = Math.round(W * 9 / 16);
+    if (!pf) PH = Math.max(900, Math.round(PW * 2 * H / W));
+    document.documentElement.style.setProperty("--pgtop", ((PH - 900) / 2).toFixed(1));
     var top = Math.max(gap, Math.round((vh - H) / 2));
     wrap.style.width = W + "px"; wrap.style.height = H + "px"; wrap.style.top = top + "px";
     document.documentElement.style.setProperty("--k", (W / 2 / PW).toFixed(5));
