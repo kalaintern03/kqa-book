@@ -1,0 +1,14 @@
+ATELIER brochure fonts (upright styles only; no italic files shipped or used)
+
+1. Zodiak (Light, Regular, Bold), Indian Type Foundry, distributed on Fontshare
+   Source: https://api.fontshare.com/v2/fonts/download/zodiak  (https://www.fontshare.com/fonts/zodiak)
+   Licence: ITF Free Font License (FFL). Free for personal and commercial use, including print and PDF embedding.
+   Used for all display type, titles, numerals and pull lines.
+
+2. Switzer (Light, Regular, Medium, Semibold), Indian Type Foundry, distributed on Fontshare
+   Source: https://api.fontshare.com/v2/fonts/download/switzer  (https://www.fontshare.com/fonts/switzer)
+   Licence: ITF Free Font License (FFL). Free for personal and commercial use, including print and PDF embedding.
+   Used for body text, captions and letter-spaced labels.
+
+Replaced in round 2 revision: Bodoni Moda (Google Fonts, OFL) was removed because its hairlines and
+spacing broke down at display sizes.

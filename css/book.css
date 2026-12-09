@@ -1,0 +1,149 @@
+/* Kala Quantum AI digital book, in the design of the Atelier brochure.
+   Every page is designed on an 800 x 900 canvas (a spread is 1600 x 900) and scaled to the screen with --k. */
+@font-face{font-family:"Zodiak";src:url(../fonts/Zodiak-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:"Zodiak";src:url(../fonts/Zodiak-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Zodiak";src:url(../fonts/Zodiak-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Switzer";src:url(../fonts/Switzer-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:"Switzer";src:url(../fonts/Switzer-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Switzer";src:url(../fonts/Switzer-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"Switzer";src:url(../fonts/Switzer-Semibold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:block}
+
+:root{--paper:#F5F8FC;--green:#0D2350;--field:#091A3D;--brass:#A8874A;--brassT:#7A6132;--clay:#D2DAE6;--clayT:#5A6578;--ink:#1B2233;--k:.7}
+*{box-sizing:border-box;margin:0;padding:0}
+em,i{font-style:normal}
+html,body{height:100%;overflow:hidden;background:#070d1c;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:none}
+body{font-family:"Switzer",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ---------------------------------------------------------------- the table and the book */
+#stage{position:fixed;inset:0;overflow:hidden;
+  background:radial-gradient(ellipse 75% 70% at 50% 46%,#16264a 0%,#0c1730 55%,#060b18 100%)}
+#stage::before{content:"";position:absolute;inset:0;background:url(../img/grain.webp) repeat;background-size:220px;opacity:.18;mix-blend-mode:overlay;pointer-events:none}
+#bookwrap{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+#bookwrap::before{ /* soft shadow the open book casts on the table */
+  content:"";position:absolute;left:2%;right:2%;bottom:-3.5%;height:14%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(6px);pointer-events:none}
+#under{position:absolute;inset:0;pointer-events:none}
+#under .block{position:absolute;top:0;bottom:0;background:#e9edf3;box-shadow:0 18px 40px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.35)}
+#under .edgeL,#under .edgeR{position:absolute;top:3px;bottom:-5px;width:6px;
+  background:repeating-linear-gradient(90deg,#d9dee6 0 1px,#f4f6fa 1px 2px)}
+#under .spine{position:absolute;left:50%;top:-2px;bottom:-6px;width:14px;margin-left:-7px;border-radius:3px;background:linear-gradient(90deg,#0b1430,#1d2d55 50%,#0b1430)}
+#book{position:relative}
+.stf__parent{touch-action:none !important}
+.page{background:var(--paper);overflow:hidden}
+.pc{position:absolute;inset:0;overflow:hidden}
+.pc>.pg{position:absolute;left:0;top:0;width:800px;height:900px;transform:scale(var(--k));transform-origin:0 0}
+.pc>.sp{position:absolute;top:0;width:1600px;height:900px;transform:scale(var(--k));transform-origin:0 0}
+.page.R .pc>.sp{left:calc(-800px * var(--k))}
+/* gutter: the fold of the book, darker towards the spine */
+.gut{position:absolute;top:0;bottom:0;width:16%;pointer-events:none;z-index:30}
+.page.L .gut{right:0;background:linear-gradient(to left,rgba(12,18,34,.28),rgba(12,18,34,.10) 10%,rgba(12,18,34,.03) 40%,rgba(12,18,34,0))}
+.page.R .gut{left:0;background:linear-gradient(to right,rgba(12,18,34,.30),rgba(12,18,34,.10) 10%,rgba(12,18,34,.03) 40%,rgba(12,18,34,0))}
+.page.L .gut::after,.page.R .gut::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.25)}
+.page.L .gut::after{right:0}.page.R .gut::after{left:0}
+.page .edge{position:absolute;top:0;bottom:0;width:3%;pointer-events:none;z-index:30}
+.page.L .edge{left:0;background:linear-gradient(to right,rgba(255,255,255,.10),rgba(255,255,255,0))}
+.page.R .edge{right:0;background:linear-gradient(to left,rgba(0,0,0,.06),rgba(0,0,0,0))}
+
+/* ---------------------------------------------------------------- Atelier page design */
+.pg,.sp{background:var(--paper) url(../img/grain.webp) repeat;background-size:200px 200px;overflow:hidden;font-size:22px;line-height:1.5}
+.pg.dark,.sp.dark{background:var(--field) url(../img/grain.webp) repeat;background-size:200px 200px;color:var(--paper)}
+.abs{position:absolute}
+.serif{font-family:"Zodiak",serif;font-weight:400}
+.lbl{font-family:"Switzer";font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--brassT);line-height:1.45}
+.lbl.c{color:var(--clayT)}
+.rule{height:0;border-top:1.2px solid var(--brass)}
+.crule{height:0;border-top:1.2px solid var(--clay)}
+.drule{height:6px;border-top:1.2px solid var(--brass);border-bottom:1.2px solid var(--brass)}
+p{margin:0 0 12px}
+.body{font-size:22px;line-height:1.5;color:var(--ink)}
+.lead{font-family:"Zodiak",serif;font-size:28px;line-height:1.36;color:var(--green)}
+.pull{font-family:"Zodiak",serif;font-size:30px;line-height:1.3;color:var(--green)}
+.h2{font-family:"Zodiak",serif;font-weight:400;color:var(--green);font-size:50px;line-height:1.08}
+.h3{font-family:"Zodiak",serif;font-weight:400;color:var(--green);font-size:30px;line-height:1.2}
+.small{font-size:18px;line-height:1.45;color:var(--clayT)}
+/* corner ornaments */
+.cn{position:absolute;width:30px;height:30px;border:0 solid var(--brass)}
+.cn::after{content:"";position:absolute;width:16px;height:16px;border:0 solid var(--brass)}
+.tl{left:26px;top:26px;border-top-width:1.2px;border-left-width:1.2px}.tl::after{left:6px;top:6px;border-top-width:.8px;border-left-width:.8px}
+.tr{right:26px;top:26px;border-top-width:1.2px;border-right-width:1.2px}.tr::after{right:6px;top:6px;border-top-width:.8px;border-right-width:.8px}
+.bl{left:26px;bottom:26px;border-bottom-width:1.2px;border-left-width:1.2px}.bl::after{left:6px;bottom:6px;border-bottom-width:.8px;border-left-width:.8px}
+.br{right:26px;bottom:26px;border-bottom-width:1.2px;border-right-width:1.2px}.br::after{right:6px;bottom:6px;border-bottom-width:.8px;border-right-width:.8px}
+.bgm{position:absolute;pointer-events:none;display:block}
+.wash{border-radius:50%;background:radial-gradient(closest-side,rgba(13,35,80,.06),rgba(13,35,80,.03) 55%,rgba(13,35,80,0))}
+.band{background:linear-gradient(180deg,rgba(13,35,80,0),rgba(13,35,80,.045) 25%,rgba(13,35,80,.045) 75%,rgba(13,35,80,0))}
+.horizon{background:radial-gradient(ellipse 50% 50% at 55% 50%,rgba(74,120,194,.10),rgba(74,120,194,0) 100%)}
+.arcs{position:absolute;background:url(../img/arcs.svg) no-repeat;background-size:100% 100%;pointer-events:none}
+.wm{position:absolute;font-family:"Zodiak",serif;font-weight:300;color:rgba(13,35,80,.05);line-height:.8;pointer-events:none}
+/* running head and foot */
+.head{position:absolute;left:64px;right:64px;top:50px;display:flex;justify-content:space-between;align-items:baseline}
+.foot{position:absolute;left:64px;right:64px;bottom:44px}
+.foot .drule{margin-bottom:10px;border-color:var(--clay)}
+.foot .row{display:flex;justify-content:space-between;align-items:baseline}
+.foot .no{font-family:"Zodiak",serif;font-size:22px;color:var(--green)}
+/* leader figures */
+.lf{position:absolute}
+.lf img{display:block;width:100%;height:auto}
+.lf svg{position:absolute;left:0;top:0;overflow:visible}
+.ll{position:absolute;width:200px;font-size:18px;line-height:1.3;color:var(--ink)}
+.ll b{display:block;font-family:"Zodiak",serif;font-weight:400;font-size:20px;color:var(--brassT);margin-bottom:1px}
+.ll.r{text-align:right}
+.fig{position:absolute;display:block}
+.figbox{position:absolute;left:64px;right:64px;top:400px;bottom:100px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.figbox .lf{position:relative;display:inline-block;flex:none}
+.figbox .lf img{display:block;width:auto;height:auto;max-width:640px}
+.legend{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:16px;border-top:1.2px solid var(--clay);padding-top:12px}
+.legend div{position:relative;padding-left:40px;font-size:19px;line-height:1.32;color:var(--ink)}
+.legend b{position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--brass);color:#fff;font-family:"Switzer";font-weight:600;font-size:14px;line-height:28px;text-align:center;letter-spacing:.02em}
+/* steps */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px}
+.step .th{height:92px;display:flex;align-items:flex-end;margin-bottom:12px}
+.step .th img{max-height:92px;max-width:100%;display:block}
+.step .rn{font-family:"Zodiak",serif;font-weight:300;font-size:50px;line-height:1;color:var(--brass);margin-bottom:12px}
+.step .rule{margin-bottom:10px}
+.step h4{font-family:"Zodiak",serif;font-weight:400;font-size:31px;line-height:1.1;color:var(--green);margin:4px 0 6px}
+.step p{font-size:21px;line-height:1.42;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stat .rule{margin-bottom:12px}
+.stat .v{font-family:"Zodiak",serif;color:var(--green);font-size:48px;line-height:1}
+.stat .v small{font-size:22px}
+.stat p{font-size:18px;line-height:1.38;margin-top:8px;color:var(--ink)}
+ul.plain{list-style:none}
+ul.plain li{padding:11px 0 11px 34px;border-top:1.2px solid var(--clay);position:relative;font-size:21px;line-height:1.4}
+ul.plain li:last-child{border-bottom:1.2px solid var(--clay)}
+ul.plain li .k{position:absolute;left:0;top:11px;font-family:"Zodiak",serif;color:var(--brassT);font-size:21px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pill{display:inline-block;font-family:"Switzer";font-weight:600;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);background:var(--green);padding:6px 14px 5px;border-radius:999px;vertical-align:middle}
+/* name spreads */
+.tname{font-family:"Zodiak",serif;font-weight:400;color:var(--green);line-height:.98;white-space:nowrap;letter-spacing:-.005em}
+.nameblock{position:absolute;left:70px;top:140px}
+.nline{font-family:"Zodiak",serif;font-size:36px;line-height:1.3;color:var(--green)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.facts .v{font-family:"Zodiak",serif;font-size:30px;line-height:1.05;color:var(--green);margin:12px 0 6px}
+.facts p{font-size:19px;line-height:1.4;color:var(--ink);margin:0}
+.bign{font-family:"Zodiak",serif;color:var(--brass);font-size:44px;line-height:1}
+.motto{font-family:"Zodiak",serif;font-size:17px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);line-height:1.6}
+
+/* ---------------------------------------------------------------- controls */
+#ui{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none}
+#bar{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
+  background:rgba(6,12,28,.55);border:1px solid rgba(168,135,74,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#bar button{appearance:none;-webkit-appearance:none;border:0;background:none;color:#C9AE78;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+#bar button:active{background:rgba(168,135,74,.18)}
+#bar button[disabled]{opacity:.28}
+#bar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#ind{min-width:230px;text-align:center;font-family:"Switzer";font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#C3CAD7;padding:0 6px;white-space:nowrap}
+#ind b{font-family:"Zodiak",serif;font-weight:400;font-size:17px;letter-spacing:.04em;color:#E4E8F0;margin-right:8px}
+#ind span{color:#C9AE78}
+.sep{width:1px;height:24px;background:rgba(168,135,74,.3);margin:0 4px}
+#fs.hide{display:none}
+#hint{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;font-family:"Switzer";font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;
+  color:#C9AE78;transition:opacity .8s;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#hint.off{opacity:0}
+#hint svg{width:34px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+#fade{position:absolute;inset:0;background:#070d1c;opacity:0;pointer-events:none;transition:opacity .45s}
+#fade.on{opacity:1}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9AE78;font-family:"Switzer";font-size:13px;letter-spacing:.3em;text-transform:uppercase;background:#070d1c;z-index:50;transition:opacity .6s}
+#loading.gone{opacity:0;pointer-events:none}
