@@ -147,3 +147,9 @@ ul.plain li .k{position:absolute;left:0;top:11px;font-family:"Zodiak",serif;colo
 #fade.on{opacity:1}
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9AE78;font-family:"Switzer";font-size:13px;letter-spacing:.3em;text-transform:uppercase;background:#070d1c;z-index:50;transition:opacity .6s}
 #loading.gone{opacity:0;pointer-events:none}
+
+/* full page: the control bar floats over the book's lower edge and fades out after 4 s */
+#ui{z-index:50;transition:opacity .5s ease}
+#ui.hid{opacity:0}
+#ui.hid #bar{pointer-events:none}
+#bar{background:rgba(7,13,28,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}

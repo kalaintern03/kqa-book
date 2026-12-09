@@ -13,18 +13,19 @@
   /* ---------------------------------------------------------------- size the book to the screen */
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
-    var barH = 66, gap = Math.max(14, vh * 0.025);
-    var W = Math.min(vw * 0.955, (vh - barH - gap * 3) * 16 / 9);
+    var gap = Math.max(6, vh * 0.01);   /* full page: the bar floats over the table and hides itself */
+    var W = Math.min(vw * 0.99, (vh - gap * 2) * 16 / 9);
     W = Math.floor(W / 2) * 2;
     var H = Math.round(W * 9 / 16);
-    var top = Math.max(gap, Math.round((vh - barH - gap - H) / 2));
+    var top = Math.max(gap, Math.round((vh - H) / 2));
     wrap.style.width = W + "px"; wrap.style.height = H + "px"; wrap.style.top = top + "px";
     document.documentElement.style.setProperty("--k", (W / 2 / PW).toFixed(5));
     var under = document.querySelector("#under .block"); under.style.left = "0"; under.style.right = "0";
     var eL = document.querySelector("#under .edgeL"), eR = document.querySelector("#under .edgeR");
     eL.style.left = "-5px"; eR.style.right = "-5px";
-    ui.style.top = (top + H + gap) + "px"; ui.style.bottom = "auto";
-    hint.style.top = (top + H + gap + 58) + "px";
+    var gapB = vh - top - H;
+    ui.style.top = "auto"; ui.style.bottom = Math.max(8, Math.round(gapB / 2)) + "px";
+    hint.style.top = "auto"; hint.style.bottom = Math.max(2, Math.round(gapB / 2) - 26) + "px";
   }
 
   /* ---------------------------------------------------------------- build the page list */
@@ -95,7 +96,11 @@
     btnPrev.disabled = s <= 1; btnNext.disabled = s >= n; btnHome.disabled = s <= 1;
     hint.classList.toggle("off", s > 1);
   }
-  function touched() { lastTouch = Date.now(); }
+  var hideT = null;
+  function showBar() { ui.classList.remove("hid"); clearTimeout(hideT); hideT = setTimeout(function () { ui.classList.add("hid"); }, 4000); }
+  function touched() { lastTouch = Date.now(); showBar(); }
+  document.addEventListener("touchstart", function () { showBar(); }, { passive: true });
+  document.addEventListener("mousemove", function () { showBar(); });
   function goNext() { touched(); if (pf) pf.flipNext("bottom"); }
   function goPrev() { touched(); if (pf) pf.flipPrev("bottom"); }
   function goHome() {
@@ -193,7 +198,7 @@
     pf.loadFromHTML(pages);
     pf.on("flip", function (e) { touched(); updateUi(e.data); });
     pf.on("changeState", function () { touched(); });
-    bind(); updateUi(0); updateFs();
+    bind(); updateUi(0); updateFs(); showBar();
     window.KQABOOK = { pf: pf, pages: pages, layout: layout, idleReset: idleReset };
     var ld = document.getElementById("loading"); ld.classList.add("gone");
     setTimeout(function () { if (ld.parentNode) ld.parentNode.removeChild(ld); }, 900);
